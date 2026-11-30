@@ -683,28 +683,28 @@
     "href": "presentations/mlip-benchmark/conference/index.html#overview",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Overview",
-    "text": "Overview\n\n\n\nIntroduction: two fields, one question\nBackground: how machines learn about molecules\nMotivation: where the data runs out\nGMD: a benchmark for known parts in new molecules\nResults: where and why models fail\nTakeaways and what comes next\n\n\n\n\n\nMixed room: say up front that every concept gets a chemistry view and a machine-learning view.\n\n\nLet’s start with something every chemist does without thinking: reading a molecule."
+    "text": "Overview\n\n\n\nIntroduction: two fields, one question\nBackground: how machines learn about molecules\nMotivation: where the data runs out\nGMD: a benchmark for known parts in new molecules\nResults: where and why models fail\nTakeaways and what comes next\n\n\n\n\n\nMixed room: say up front that every concept gets a chemistry view and a machine-learning view."
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#how-a-chemist-reads-a-molecule",
     "href": "presentations/mlip-benchmark/conference/index.html#how-a-chemist-reads-a-molecule",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "How a chemist reads a molecule",
-    "text": "How a chemist reads a molecule\n\n\n\n\n\n\nG. Socrates, Infrared and Raman Characteristic Group Frequencies, 3rd ed., Wiley (2001); S. W. Benson, J. H. Buss, J. Chem. Phys. 29, 546 (1958).\n\n\nWe read a molecule as parts, and so does experiment: each group of ethyl acetate has its own peak (C–H near 2980, C=O near 1740, C–O–C near 1240 and 1050 cm⁻¹). Properties are close to additive, which is why group-additivity schemes work. Schematic spectrum.\n\n\nMachine learning has a name for this ability. What is it, and do models have it?"
+    "text": "How a chemist reads a molecule\n\n\n\n\n\n\nG. Socrates, Infrared and Raman Characteristic Group Frequencies, 3rd ed., Wiley (2001); S. W. Benson, J. H. Buss, J. Chem. Phys. 29, 546 (1958).\n\n\nWe read a molecule as parts, and so does experiment: each group of ethyl acetate has its own peak (C–H near 2980, C=O near 1740, C–O–C near 1240 and 1050 cm⁻¹). Properties are close to additive, which is why group-additivity schemes work. Schematic spectrum.\n\n\nIn machine learning this is called compositionality. Do existing models have it?"
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#compositional-generalisation",
     "href": "presentations/mlip-benchmark/conference/index.html#compositional-generalisation",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Compositional generalisation",
-    "text": "Compositional generalisation\n\n\n\nLearn the parts, then handle new combinations of them\nKnowing jump and walk twice should give jump twice\nStandard models often fail: SCAN, COGS in language; CLEVR-CoGenT in vision\n\n\nChemists do this every day. For ML it is still an open problem.\n\n\n\n\n\nB. Lake, M. Baroni, ICML (2018); N. Kim, T. Linzen, EMNLP (2020); J. Johnson et al., CVPR (2017).\n\n\nFor chemists: SCAN is a toy language of commands. For ML people: molecules give the same test, with quantum mechanics as the ground truth instead of a grammar.\n\n\nBefore asking whether ML models do this for molecules: how does a machine learn anything at all?"
+    "text": "Compositional generalisation\n\n\n\nLearn the parts, then handle new combinations of them\nA model that understands jump and twice can carry out jump twice, a command it never saw\nStandard models often fail: SCAN, COGS in language; CLEVR-CoGenT in vision\n\n\nChemists do this every day. For ML it is still an open problem.\n\n\n\n\n\nB. Lake, M. Baroni, ICML (2018); N. Kim, T. Linzen, EMNLP (2020); J. Johnson et al., CVPR (2017).\n\n\nFor chemists: SCAN is a toy language of commands. For ML people: molecules give the same test, with quantum mechanics as the ground truth instead of a grammar.\n\n\nBefore asking whether models can do this for molecules, we need to know where learning breaks down. First, how does a machine learn at all?"
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#teaching-a-computer-from-examples",
     "href": "presentations/mlip-benchmark/conference/index.html#teaching-a-computer-from-examples",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Teaching a computer from examples",
-    "text": "Teaching a computer from examples\n\n\n\nWe give the computer examples: inputs and the correct answers\nIt tunes a flexible formula until its predictions match those answers\n“Learning” means finding the parameters with the smallest error\n\n\nYou already do this: fit a curve to two or three experimental points, then predict other amounts of reactant without running more experiments.\n\n\n\n\n\nC. M. Bishop, Pattern Recognition and Machine Learning, Springer (2006), ch. 1.\n\n\nCan we trust that curve everywhere, even far from the points we measured?"
+    "text": "Teaching a computer from examples\n\n\n\nWe give the computer examples: inputs and the correct answers\nIt tunes a flexible formula until its predictions match those answers\n“Learning” means finding the parameters with the smallest error\n\n\nYou already do this: fit a curve to two or three experimental points, then predict other amounts of reactant without running more experiments.\n\n\n\n\n\nC. M. Bishop, Pattern Recognition and Machine Learning, Springer (2006), ch. 1.\n\n\nCan we rely on what the model has learned, or are we missing something?"
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#inside-the-data-versus-outside-it",
@@ -718,7 +718,7 @@
     "href": "presentations/mlip-benchmark/conference/index.html#what-does-a-molecule-look-like-to-a-computer",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "What does a molecule look like to a computer?",
-    "text": "What does a molecule look like to a computer?\n\n\n\nInput: each atom’s element and 3D position, exactly what an .xyz file holds\nOutput: the energy E, and the force on every atom\nThere are many ways to give a molecule to a computer: 3D coordinates, adjacency matrices, molecular graphs, SMILES strings, fingerprints\n\n\nThe model never sees a label like “carbonyl”: only elements and distances.\n\n\n\n\n\nJ. Behler, M. Parrinello, Phys. Rev. Lett. 98, 146401 (2007); I. Batatia et al., NeurIPS (2022).\n\n\nFor ML people: these are equivariant graph neural networks (NequIP, MACE, EquiFormerV2). For chemists: the symmetry is built in, not learned.\n\n\nThen does machine learning read molecules the way a chemist does?"
+    "text": "What does a molecule look like to a computer?\n\n\n\nInput: each atom’s element and 3D position, exactly what an .xyz file holds\nOutput: the energy E, and the force on every atom\nMany other representations: adjacency matrices, molecular graphs, SMILES, fingerprints\n\n\nThe model never sees a label like “carbonyl”: only elements and distances.\n\n\n\n\n\nJ. Behler, M. Parrinello, Phys. Rev. Lett. 98, 146401 (2007); I. Batatia et al., NeurIPS (2022).\n\n\nFor ML people: these are equivariant graph neural networks (NequIP, MACE, EquiFormerV2). For chemists: the symmetry is built in, not learned.\n\n\nThen does machine learning models read molecules the way a chemist does?"
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#does-machine-learning-read-molecules-this-way",
@@ -746,21 +746,21 @@
     "href": "presentations/mlip-benchmark/conference/index.html#enter-machine-learning-potentials",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Enter machine-learning potentials",
-    "text": "Enter machine-learning potentials\n\n\n\nLearn from reference calculations once\nThen predict energies and forces in milliseconds, close to the reference accuracy\nNanosecond MD at near-reference accuracy becomes routine\n\n\nIs machine learning a numerical, a semi-empirical, or an empirical method?\n\n\n\n\n\nJ. Behler, Chem. Rev. 121, 10037 (2021).\n\n\nDon’t answer the question. Pause and let both halves of the room think.\n\n\nWhatever it is, it learns from data. If labels are this expensive, why not pay once, at scale, for all of chemistry?"
+    "text": "Enter machine-learning potentials\n\n\n\nLearn from reference calculations once\nThen predict energies and forces in milliseconds, close to the reference accuracy\nNanosecond MD at near-reference accuracy becomes routine\n\n\nIs machine learning a numerical, a semi-empirical, or an empirical method?\n\n\n\n\n\nJ. Behler, Chem. Rev. 121, 10037 (2021).\n\n\nDon’t answer the question. Pause and let both halves of the room think.\n\n\nIf labels are this expensive, why not pay once, at scale, for all of chemistry? Is that possible to cover all the chemical space?"
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#foundation-models-for-atoms",
     "href": "presentations/mlip-benchmark/conference/index.html#foundation-models-for-atoms",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Foundation models for atoms",
-    "text": "Foundation models for atoms\n\n\n\nMore DFT calculations, bigger datasets: MPtrj (materials), OMol25 (molecules, 100M+ calculations)\nPre-train once on millions of structures, then fine-tune or use zero-shot\nExamples: MACE-MP-0, UMA, PET-MAD\n\n\nThe assumption: they learn chemistry itself. Or do they stay grounded in what they have seen?\n\n\n\n\n\nI. Batatia et al., arXiv:2401.00096 (2023); D. S. Levine et al., arXiv (2025); A. Mazitov et al., arXiv (2025).\n\n\nEven with millions of structures, what happens where the data runs out?"
+    "text": "Foundation models for atoms\n\n\n\nMore DFT calculations, bigger datasets: MPtrj (materials), OMol25 (molecules, 100M+ calculations)\nPre-train once on millions of structures, then fine-tune or use zero-shot\nExamples: MACE-MP-0, UMA, PET-MAD\n\n\nThe assumption: they learn chemistry itself. Or do they stay grounded in what they have seen?\n\n\n\n\n\nI. Batatia et al., arXiv:2401.00096 (2023); D. S. Levine et al., arXiv (2025); A. Mazitov et al., arXiv (2025).\n\n\nEven with 100M+ calculations, do these datasets cover all or enough of the chemical space?"
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#what-the-data-covers",
     "href": "presentations/mlip-benchmark/conference/index.html#what-the-data-covers",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "What the data covers",
-    "text": "What the data covers\n\n\n\nA model is only checked where its training data are\nRoom-temperature MD samples the energy well densely, and the steep repulsive wall almost never\nOn the wall the model has to guess, and it guesses wrong\n\n\nHigh-energy geometries the data does not cover: one kind of out-of-distribution.\n\n\n\n\n\nJ. Behler, Chem. Rev. 121, 10037 (2021); X. Fu et al., Trans. Mach. Learn. Res. (2023).\n\n\nNow think of a reaction. Which point on the path does MD visit least?"
+    "text": "What the data covers\n\n\n\nA model is only checked where its training data are\nRoom-temperature MD samples the energy well densely, and the steep repulsive wall almost never\nOn the wall the model has to guess, and it guesses wrong\n\n\nHigh-energy geometries: one kind of out-of-distribution.\n\n\n\n\n\nJ. Behler, Chem. Rev. 121, 10037 (2021); X. Fu et al., Trans. Mach. Learn. Res. (2023).\n\n\nNow think of a reaction. Which point on the path does MD visit least?"
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#reactions-the-rarest-point-matters-most",
@@ -781,63 +781,77 @@
     "href": "presentations/mlip-benchmark/conference/index.html#how-ml-potentials-are-evaluated-today",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "How ML potentials are evaluated today",
-    "text": "How ML potentials are evaluated today\n\n\nRandom splits\nTest frames come from the same MD trajectories as training frames, so they are near-copies of what the model saw\nShifts in conditions\nHigher temperature, distorted geometries, rare events, unseen elements\n\nScaffold splits\nStandard for predicting molecular properties (MoleculeNet), but not used for potentials\nWhat is missing\nA controlled shift in composition: every part seen, only the whole new\n\n\nThe test chemists would care about most, a new molecule built from known groups, is the one we rarely run.\n\n\nS. Chmiela et al., Sci. Adv. 3, e1603015 (2017); X. Fu et al., TMLR (2023); Z. Wu et al., Chem. Sci. 9, 513 (2018).\n\n\nShouldn’t these models handle new combinations anyway? After all, they are built from local parts."
+    "text": "How ML potentials are evaluated today\n\n\n\n\n\n\nStandard evaluations rarely test new combinations of known parts.\n\n\nS. Chmiela et al., Sci. Adv. 3, e1603015 (2017); X. Fu et al., TMLR (2023); Z. Wu et al., Chem. Sci. 9, 513 (2018).\n\n\nShouldn’t these models handle new combinations anyway? After all, they are built from local parts."
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#locality-where-chemistry-and-ml-agree",
     "href": "presentations/mlip-benchmark/conference/index.html#locality-where-chemistry-and-ml-agree",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Locality: where chemistry and ML agree",
-    "text": "Locality: where chemistry and ML agree\n\n\n\nChemistry: a property is roughly a sum of group contributions\nML potential: the energy is a sum of contributions from each atom’s neighbourhood\nBoth say the whole is built from local parts\n\n\nSo compositional generalisation should come for free. Does it?\n\n\n\n\n\nS. W. Benson, J. H. Buss, J. Chem. Phys. 29, 546 (1958); J. Behler, M. Parrinello, Phys. Rev. Lett. 98, 146401 (2007).\n\n\nThis is the bridge between the two halves of the room: Benson’s additivity and the Behler–Parrinello energy decomposition have the same shape. Group-additivity values are schematic here.\n\n\nHow would we test that cleanly?"
+    "text": "Locality: where chemistry and ML agree\n\n\n\nChemistry: a property is roughly a sum of group contributions\nML potential: the energy is a sum of contributions from each atom’s neighbourhood\nBoth say the whole is built from local parts\n\n\nSo compositional generalisation should come for free. Does it?\n\n\n\n\n\nS. W. Benson, J. H. Buss, J. Chem. Phys. 29, 546 (1958); J. Behler, M. Parrinello, Phys. Rev. Lett. 98, 146401 (2007).\n\n\nThis is the bridge between the two halves of the room: Benson’s additivity and the Behler–Parrinello energy decomposition have the same shape. Group-additivity values are schematic here."
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#our-choice-scaffold-out-of-distribution",
     "href": "presentations/mlip-benchmark/conference/index.html#our-choice-scaffold-out-of-distribution",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Our choice: scaffold out-of-distribution",
-    "text": "Our choice: scaffold out-of-distribution\n\n\n\nFusion: –OH and C=O seen apart; tested together on one carbon, as –COOH\nDuplication: one –COOH seen; tested with two\n\n\nEvery group is in training; only the molecule is new.\n\n\n\n\n\nA. M. Nourollah et al., NeurIPS (2026); arXiv:2605.08988.\n\n\nTwo examples now; the full set of five comes in the next section.\n\n\nTo run this test properly, we need a dataset built for it. That is GMD."
+    "text": "Our choice: scaffold out-of-distribution\n\n\n\nFusion: –OH and C=O seen apart; tested together on one carbon, as –COOH\nDuplication: one –COOH seen; tested with two\n\n\nEvery group is in training; only the molecule is new.\n\n\n\n\n\nG. W. Bemis, M. A. Murcko, J. Med. Chem. 39, 2887 (1996); A. M. Nourollah et al., NeurIPS (2026); arXiv:2605.08988.\n\n\nTwo examples now; the full set of five comes in the next section.\n\n\nTo run this test properly, we need a dataset built for it. That is GMD."
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#gmd-generalisation-for-molecular-dynamics",
     "href": "presentations/mlip-benchmark/conference/index.html#gmd-generalisation-for-molecular-dynamics",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "GMD: Generalisation for Molecular Dynamics",
-    "text": "GMD: Generalisation for Molecular Dynamics\n\n\n\n140 molecules in 12 families, built from H, C, N and O\n300 K MD for each molecule, DFT energies and forces for every snapshot: about 280,000 configurations\nSplits are by molecule, never by snapshot\n\n\nModels are usually tested on new shapes of known molecules. GMD tests them on new molecules.\n\n\n\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nOpen data and code: huggingface.co/datasets/AmirMasoud/GMD. Splitting by molecule is what makes this a test of new molecules rather than new frames.\n\n\n“New molecule” can mean many things. Which kinds of novelty do we test?"
+    "text": "GMD: Generalisation for Molecular Dynamics\n\n\n\n140 molecules in 12 families, built from H, C, N and O\n300 K MD for each molecule, DFT energies and forces for every snapshot: about 280,000 configurations\nSplits are by molecule, never by snapshot\n\n\nModels are usually tested on new shapes of known molecules. GMD tests them on new molecules.\n\n\n\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nOpen data and code: huggingface.co/datasets/AmirMasoud/GMD. Splitting by molecule is what makes this a test of new molecules rather than new frames."
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#which-kinds-of-compositionality",
     "href": "presentations/mlip-benchmark/conference/index.html#which-kinds-of-compositionality",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Which kinds of compositionality?",
-    "text": "Which kinds of compositionality?\n\n\nFive aspects, from linguistics and ML\nSystematicity, productivity, substitutivity, localism, overgeneralisation\nGMD tests two of them\nThe two that transfer cleanly to atoms\n\nProductivity\nHandle longer structures than in training: one task, chain extension\nSystematicity\nRecombine known parts in new ways: four tasks, fusion, duplication, combination, fission\n\n\nEach GMD task is one compositional operation, chosen from a framework the ML community already uses.\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nFor chemists: productivity is “bigger molecules from the same pieces”; systematicity is “new arrangements of the same pieces”. Substitutivity, localism and overgeneralisation do not transfer directly to atoms and are left to future work.\n\n\nSo what do these five operations look like?"
+    "text": "Which kinds of compositionality?\n\n\n\nFive aspects in ML\nSystematicity, productivity, substitutivity, localism, overgeneralisation\n\n\nGMD tests two of them\nThe two that transfer cleanly to atoms\n\n\n\nProductivity\nHandle longer structures than in training: chain extension\n\n\nSystematicity\nRecombine known parts: fusion, duplication, combination, fission\n\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nFramework from Hupkes et al. (JAIR 2020), as used in the paper. For chemists: productivity is “bigger molecules from the same pieces”; systematicity is “new arrangements of the same pieces”."
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#five-ways-to-build-a-new-molecule-from-known-parts",
     "href": "presentations/mlip-benchmark/conference/index.html#five-ways-to-build-a-new-molecule-from-known-parts",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Five ways to build a new molecule from known parts",
-    "text": "Five ways to build a new molecule from known parts\n\n\n\n\n\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nAbstract task on the left, real molecules on the right, row by row. Chain extension: C2–C6 alkanes in training, C7–C13 at test, motivated by drug discovery, where models trained on fragments must handle larger lead compounds. Fusion: C4–C10 with extra complex carbonyls and alcohols for coverage. Duplication and fission: C5–C10. Combination: C2–C9. Why small molecules: one operation per task, every part of a test molecule is in training, chemists can check the answers, and failing the smallest step is a strong result.\n\n\nBut if a model fails, is it because it never saw enough, or because it cannot compose?"
+    "text": "Five ways to build a new molecule from known parts\n\n\n\n\n\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nAbstract task on the left, real molecules on the right, row by row. Chain extension: C2–C6 alkanes in training, C7–C13 at test, motivated by drug discovery, where models trained on fragments must handle larger lead compounds. Fusion: C4–C10 with extra complex carbonyls and alcohols for coverage. Duplication and fission: C5–C10. Combination: C2–C9. Why small molecules: one operation per task, every part of a test molecule is in training, chemists can check the answers, and failing the smallest step is a strong result.\n\n\nHow big is each task?"
+  },
+  {
+    "objectID": "presentations/mlip-benchmark/conference/index.html#the-dataset-in-numbers",
+    "href": "presentations/mlip-benchmark/conference/index.html#the-dataset-in-numbers",
+    "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
+    "section": "The dataset in numbers",
+    "text": "The dataset in numbers\n\n\n\n\n\n\n\n\n\nTask\nTraining set\nTest set (new molecules)\n\n\n\n\nChain extension\nC2–C6 alkanes: ethane to hexane\nC7–C13 alkanes: heptane to tridecane\n\n\nFusion\nC4–C10 alcohols and aldehydes, C7–C11 diols; complex polyols and polycarbonyls\nC4–C10 carboxylic acids\n\n\nDuplication\nC5–C10 carboxylic acids\nC5–C10 dicarboxylic acids\n\n\nCombination\nC2–C9 diamines; C2–C9 dicarboxylic acids\nC2–C9 amino acids\n\n\nFission\nC5–C10 carboxylic acids\nC5–C10 alcohols; C5–C10 aldehydes\n\n\n\n\n\nFission reuses the training set of Duplication; only its test set is new · 140 molecules · about 280,000 DFT-labelled configurations\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nSplits follow the paper’s Table 1. Fusion adds complex polyols and polycarbonyls to training so every needed environment is covered.\n\n\nBut if a model fails, is it because it never saw enough, or because it cannot compose?"
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#two-reasons-a-model-could-fail",
     "href": "presentations/mlip-benchmark/conference/index.html#two-reasons-a-model-could-fail",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Two reasons a model could fail",
-    "text": "Two reasons a model could fail\n\n\nMissing coverage\nThe model never saw long chains, or never saw a group in a given setting\nFix: add the missing coverage to training\n\nMissing composition\nThe model saw every piece, but never learned how pieces combine\nFix: show it a worked example of combining pieces\n\n\nThe augmented variants close the first gap and leave the second, so we can tell the two apart.\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nWhat do the augmented variants look like?"
+    "text": "Two reasons a model could fail\n\n\n\nMissing coverage\nThe model never saw long chains, or never saw a group in a given setting\n\nFix: add the missing coverage to training\n\n\nMissing composition\nThe model saw every piece, but never learned how pieces combine\n\nFix: show it a worked example of combining pieces\n\n\nThe augmented variants close the first gap and leave the second, so we can tell the two apart.\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nWhat do the augmented variants look like?"
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#the-augmented-variants",
     "href": "presentations/mlip-benchmark/conference/index.html#the-augmented-variants",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "The augmented variants",
-    "text": "The augmented variants\n\n\n\n\n\n\nChain extension gets the missing coverage; fusion gets a worked example of composition.\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nWhich models do we put through all of this?"
+    "text": "The augmented variants\n\n\n\n\n\n\nChain extension gets the missing coverage; fusion gets a worked example of composition.\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988."
   },
   {
-    "objectID": "presentations/mlip-benchmark/conference/index.html#models-and-protocol",
-    "href": "presentations/mlip-benchmark/conference/index.html#models-and-protocol",
+    "objectID": "presentations/mlip-benchmark/conference/index.html#the-models-we-test",
+    "href": "presentations/mlip-benchmark/conference/index.html#the-models-we-test",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
-    "section": "Models and protocol",
-    "text": "Models and protocol\n\n\nTrained from scratch\nSchNet, DimeNet++, GemNet, PaiNN, NequIP, MACE, eSCN, EquiFormerV2: from the oldest to the newest designs, 2017 to 2024\nFoundation models\nMACE-MP-0 Small, Medium and Large and UMA-Small, fine-tuned per task; MACE-MP-0 Medium zero-shot\n\nError\nMean absolute error of energies and forces against DFT\nID and OOD\nOn known molecules (in-distribution) and new ones (out-of-distribution); headline: the OOD/ID ratio\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nFoundation models fine-tuned for 2000 epochs per task: an upper bound on what fine-tuning can do. [Check seeds and error bars before the talk.]\n\n\nSo what happens on new molecules?"
+    "section": "The models we test",
+    "text": "The models we test\n\n\n\n\nModel\nYear\nType\n\n\n\n\nSchNet\n2017\ninvariant, distances only\n\n\nDimeNet++\n2020\ninvariant, adds angles\n\n\nGemNet\n2021\ninvariant, adds dihedrals\n\n\nPaiNN\n2021\nequivariant, vector features\n\n\nNequIP\n2022\nequivariant, tensor features\n\n\nMACE\n2022\nequivariant, many-body messages\n\n\neSCN\n2023\nequivariant, efficient convolutions\n\n\nMACE-MP-0 S / M / L\n2023\nfoundation model, fine-tuned\n\n\nEquiFormerV2\n2024\nequivariant transformer\n\n\nUMA-Small\n2025\nfoundation model, fine-tuned\n\n\n\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nFor chemists: invariant models see distances (and angles); equivariant models also carry directions, so rotations are handled exactly. MACE-MP-0 Medium is also used zero-shot.\n\n\nHow do we compare them fairly?"
+  },
+  {
+    "objectID": "presentations/mlip-benchmark/conference/index.html#protocol",
+    "href": "presentations/mlip-benchmark/conference/index.html#protocol",
+    "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
+    "section": "Protocol",
+    "text": "Protocol\n\n\n\nError\nMean absolute error of energies and forces against DFT\n\n\nKnown vs new\nError on known molecules (ID) and on new ones (OOD); headline: the OOD/ID ratio\n\n\n\nFoundation models\nFine-tuned per task for 2000 epochs: an upper bound on what fine-tuning can do\n\n\nZero-shot\nMACE-MP-0 Medium without fine-tuning, as a baseline\n\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\n[Check seeds and error bars before the talk.]\n\n\nSo what happens on new molecules?"
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#known-molecules-versus-new-molecules",
@@ -865,7 +879,7 @@
     "href": "presentations/mlip-benchmark/conference/index.html#coverage-helps-length-not-composition",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Coverage helps length, not composition",
-    "text": "Coverage helps length, not composition\n\n\nAugmented chain extension\nMuch easier for every model except SchNet: OOD/ID close to ×1, and DimeNet++ recovers\nCoverage was the missing piece\n\nAugmented fusion\nThe amide example does not help: errors on carboxylic acids stay as large as before\nComposition is the missing piece\n\n\nConsistent with models treating each group as a standalone token, not learning how groups combine.\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nPaper Figure 19 has the full results if you want to show them here.\n\n\nAnd if we run fusion backwards, can a model split a group it only saw whole?"
+    "text": "Coverage helps length, not composition\n\n\n\nAugmented chain extension\nMuch easier for every model except SchNet: OOD/ID close to ×1, and DimeNet++ recovers\n\nCoverage was part of the missing piece\n\n\nAugmented fusion\nThe amide example does not help: errors on carboxylic acids stay as large as before\n\nComposition is the missing piece\n\n\nConsistent with models treating each group as a standalone token, not learning how groups combine.\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nPaper Figure 19 has the full results if you want to show them here.\n\n\nAnd if we run fusion backwards, can a model split a group it only saw whole?"
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#fission-the-group-is-learned-as-one-unit",
@@ -879,49 +893,35 @@
     "href": "presentations/mlip-benchmark/conference/index.html#not-a-data-scale-or-label-problem",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Not a data, scale or label problem",
-    "text": "Not a data, scale or label problem\n\n\nPre-training\nFoundation models pre-trained on millions of structures do not consistently beat MACE trained from scratch\nScale\nLarger MACE-MP-0 helps on some tasks; the gap remains\n\nLabels\nGFN2-xTB labels instead of DFT give the same pattern\nCoverage\nHelps chain extension, not fusion (previous slides)\n\n\nFine-tuning fixes the molecules the model was shown, not the ones it was not.\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nSo what does all this mean, for chemists and for machine learning?"
+    "text": "Not a data, scale or label problem\n\n\n\nPre-training\nPre-trained foundation models do not consistently beat models trained from scratch\n\n\nScale\nLarger MACE-MP-0 helps on some tasks; the gap stays\n\n\n\nLabels\nGFN2-xTB labels instead of DFT give the same pattern\n\n\nCoverage\nHelps chain extension, not fusion\n\n\n\nFine-tuning fixes the molecules the model was shown, not the ones it was not.\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988."
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#what-it-means",
     "href": "presentations/mlip-benchmark/conference/index.html#what-it-means",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "What it means",
-    "text": "What it means\n\n\nFor chemists\n\nErrors sit on the new functional group: wrong vibrations, conformers, barriers\nThey appear exactly where a molecule is new, which is where you would use a model\nA good score on known molecules says little about yours\n\n\nFor machine learning\n\nLocality in the architecture does not give compositional generalisation\nScale, pre-training and fine-tuning do not either\nIn-distribution accuracy does not reliably predict out-of-distribution accuracy\n\n\n\nBefore trusting a model on a new molecule, ask: has it seen this combination, or only these parts?\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nHow far do these conclusions reach, and where should we look next?"
+    "text": "What it means\n\n\nFor chemistry\n\nErrors sit on the new functional group: wrong vibrations, conformers, barriers\nThey appear exactly where a molecule is new, which is where you would use a model\n\n\nFor machine learning\n\nScale, pre-training and fine-tuning do not give compositional generalisation\nIn-distribution accuracy does not reliably predict out-of-distribution accuracy\n\n\n\nBefore trusting a model on a new molecule, ask: has it seen this combination, or only these parts?\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988."
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#scope-and-next-steps-for-the-benchmark",
     "href": "presentations/mlip-benchmark/conference/index.html#scope-and-next-steps-for-the-benchmark",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Scope and next steps for the benchmark",
-    "text": "Scope and next steps for the benchmark\n\n\nWhat GMD covers\nSmall H/C/N/O molecules in vacuum, one DFT level (PBE/def2-TZVP+D3BJ)\nWhy that is enough\nEvery part of each test molecule is in training: failure under this minimal shift is a strong result\n\nWhat it does not cover\nAromatic, charged, inorganic or transition-metal chemistry; condensed phases\nNatural extensions\nRicher fragment vocabularies: peptides for proteins, monomers for polymers\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988.\n\n\nSo what do we take home, and can we teach a model to see molecules as we do?"
+    "text": "Scope and next steps for the benchmark\n\n\n\nWhat GMD covers\nSmall H/C/N/O molecules in vacuum, one DFT level (PBE/def2-TZVP+D3BJ)\n\n\nWhy that is enough\nEvery part of each test molecule is in training: failure under this minimal shift is a strong result\n\n\n\nWhat it does not cover\nAromatic, charged, inorganic or transition-metal chemistry; condensed phases\n\n\nNatural extensions\nRicher fragment vocabularies: peptides for proteins, monomers for polymers\n\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988."
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#takeaways-and-future-work",
     "href": "presentations/mlip-benchmark/conference/index.html#takeaways-and-future-work",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Takeaways and future work",
-    "text": "Takeaways and future work\n\n\nWhat we found\n\nMore of the same (longer chains) costs some accuracy\nKnown parts in new combinations cost far more\nCoverage, scale and pre-training do not fix composition\nModels learn groups as units, not from their parts\n\n\nWhat I am working on\n\nA model whose learning is guided by chemical structure\nForcing it to see a molecule as a chemist does: functional groups and how they connect\n\n\nGoal: a model that understands a new molecule from its parts.\n\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988."
+    "text": "Takeaways and future work\n\n\nWhat we found\n\nMore of the same (longer chains or a duplicated functional group) costs some accuracy\nKnown parts in new combinations cost far more\nCoverage, scale and pre-training do not fix composition\nModels learn groups as units, not from their parts\n\n\nWhat I am working on\n\nA model whose learning is guided by chemical structure\nForcing it to see a molecule as a chemist does: functional groups and how they connect\n\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988."
   },
   {
     "objectID": "presentations/mlip-benchmark/conference/index.html#thank-you",
     "href": "presentations/mlip-benchmark/conference/index.html#thank-you",
     "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
     "section": "Thank you",
-    "text": "Thank you\n\n\nAmir Masoud Nourollah\nPaper: arXiv:2605.08988 (NeurIPS 2026)\nData: huggingface.co/datasets/AmirMasoud/GMD\nCode: github.com/Nourollah/GMD-26\n\nQuestions?"
-  },
-  {
-    "objectID": "presentations/mlip-benchmark/conference/index.html#backup-are-the-test-environments-really-local-repeats",
-    "href": "presentations/mlip-benchmark/conference/index.html#backup-are-the-test-environments-really-local-repeats",
-    "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
-    "section": "Backup: are the test environments really local repeats?",
-    "text": "Backup: are the test environments really local repeats?\n\n\n\nExpected question from ML people: with a cut-off of [rc] Å, does every OOD local environment appear in training?\nPartial answer from the paper: the same atoms are predicted well where their environment matches training, and poorly where it does not\n[Add any direct coverage measure you have]\n\n\n\nImage: local-environment coverage\n[If available: nearest-training-neighbour distance of each OOD atomic environment, per task.]\nenv_coverage.png\n\n\n\nA. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, NeurIPS (2026), Evaluations & Datasets Track; arXiv:2605.08988."
-  },
-  {
-    "objectID": "presentations/mlip-benchmark/conference/index.html#fitting-well-is-not-generalising-well",
-    "href": "presentations/mlip-benchmark/conference/index.html#fitting-well-is-not-generalising-well",
-    "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
-    "section": "Fitting well is not generalising well",
-    "text": "Fitting well is not generalising well\n\n\n\nTwo kinds of points: the model learns a border between them\nA straight line misses a few training points, but gets new points right\nA wiggly border gets every training point right, and new points wrong\n\n\nThe goal is accuracy on data the model has never seen: generalisation.\n\n\n\n\n\nC. M. Bishop, Pattern Recognition and Machine Learning, Springer (2006), §1.1, §4.1.\n\n\nWhat about points that land outside everything the model has seen, or outside what our data covers?"
+    "text": "Thank you\n\n\nAmir Masoud Nourollah\nPaper: arXiv:2605.08988 (NeurIPS 2026)\nData: huggingface.co/datasets/AmirMasoud/GMD\nCode: github.com/Nourollah/GOAL\n\nQuestions?"
   },
   {
     "objectID": "presentations/mlip-benchmark/chemists/index.html#overview",
@@ -1090,5 +1090,12 @@
     "title": "Knowing the parts, missing the whole: does machine learning understand new molecules built from what it already knows?",
     "section": "Fitting well is not generalising well",
     "text": "Fitting well is not generalising well\n\n\n\nTwo kinds of points: the model learns a border between them\nA straight line misses a few training points, but gets new points right\nA wiggly border gets every training point right, and new points wrong\n\n\nWe want a model that works on data it has never seen, not one that remembers its training data. That is generalisation.\n\n\n\n\n\nC. M. Bishop, Pattern Recognition and Machine Learning, Springer (2006), §1.1, §4.1.\n\n\nPoint at the circled new points on the right panel. The over-fitted model “learned” the noise.\n\n\nWhat about points that land outside everything the model has seen, or outside what our data covers?"
+  },
+  {
+    "objectID": "presentations/mlip-benchmark/conference/index.html#does-machine-learning-models-read-molecules-this-way",
+    "href": "presentations/mlip-benchmark/conference/index.html#does-machine-learning-models-read-molecules-this-way",
+    "title": "Benchmarking Compositional Generalisation for Machine Learning Interatomic Potentials",
+    "section": "Does machine learning models read molecules this way?",
+    "text": "Does machine learning models read molecules this way?\n\n\n\nThe model learns from whole molecules, one geometry at a time\nNothing forces it to learn “parts” the way a chemist does\nIt might learn rules, or it might memorise the molecules it was shown\n\n\nIf every part of a new molecule is familiar, does the model find the whole familiar?\n\n\n\n\n\nB. Lake, M. Baroni, ICML (2018)."
   }
 ]

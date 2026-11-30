@@ -383,6 +383,12 @@ $code-block-bg: #F5F7F9;
 .reveal table tbody tr:last-child td { border-bottom: none; }
 .reveal table td strong { color: var(--amber); }
 
+/* Long tables:  ::: {.compact-table}  (centred, smaller type, tighter rows) */
+.reveal .compact-table { display: flex; justify-content: center; }
+.reveal .compact-table table { font-size: 18px; }
+.reveal .compact-table table th { padding: 7px 18px; font-size: 13px; }
+.reveal .compact-table table td { padding: 5px 18px; }
+
 /* ---------- Per-slide references ---------- */
 
 .reveal .slide-ref {

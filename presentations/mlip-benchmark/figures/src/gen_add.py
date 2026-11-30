@@ -37,7 +37,7 @@ o.append(line(c[0],Ou,"inksoft!70","1.2pt")); o.append(line(c[0],Oh,"inksoft!70"
 for p in c: o.append(r"\fill[carb] (%.3f,%.3f) circle (0.13);"%p)
 for p in (Ou,Oh): o.append(r"\fill[oxy] (%.3f,%.3f) circle (0.13);"%p)
 o.append(r"\fill[amber] (%.3f,%.3f) circle (0.17);"%c[2])
-o.append(r"\node[font=\footnotesize\bfseries, text=amber] at (%.2f,%.2f) {atom $i$};"%(c[2][0]+0.05,c[2][1]-0.45))
+o.append(r"\node[font=\footnotesize\bfseries, text=amber, fill=white, inner sep=1pt] at (%.2f,%.2f) {atom $i$};"%(c[2][0],y0-0.62))
 o.append(r"\node[font=\footnotesize, text=teal, anchor=west] at (%.2f,%.2f) {neighbourhood};"%(c[2][0]+0.75,c[2][1]+1.05))
 o.append(r"\node[font=\small, text=ink, anchor=west] at (6.3,-1.55) {$E = \sum_i \varepsilon(\text{neighbourhood of atom } i)$};")
 o.append(r"\node[font=\footnotesize, text=inksoft, anchor=west] at (6.3,-2.15) {energy = sum of local atomic contributions};")

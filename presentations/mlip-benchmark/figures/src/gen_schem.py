@@ -1,3 +1,4 @@
+import math
 pre=open('preamble.tex').read()
 def doc(body): return pre+"\n\\begin{document}\n"+body+"\n\\end{document}\n"
 F={}
@@ -23,7 +24,9 @@ for i in order:
     if e!="H": draw.append(r"\node[font=\footnotesize\bfseries, text=white] at (%.3f,%.3f) {%s};"%(x,y,e))
 forces=[(2,(-0.55,-0.75)),(4,(0.8,0.25)),(7,(0.25,0.85)),(5,(0.5,-0.6))]
 for i,(dx,dy) in forces:
-    x,y=P[i]; draw.append(r"\draw[amber, line width=1.8pt, -{Stealth[length=8pt]}] (%.3f,%.3f) -- ++(%.2f,%.2f);"%(x,y,dx,dy))
+    x,y=P[i]; n=math.hypot(dx,dy); r0=rad[atoms[i][0]]+0.04
+    sx,sy=x+dx/n*r0, y+dy/n*r0
+    draw.append(r"\draw[amber, line width=2.2pt, -{Stealth[length=9pt]}] (%.3f,%.3f) -- ++(%.2f,%.2f);"%(sx,sy,dx,dy))
 ox,oy=P[2]
 body=r"""\begin{tikzpicture}
 \node[draw=linec, fill=white, rounded corners=4pt, inner sep=9pt, align=left, font=\small, text=ink] (xyz) at (-8.4,0) {"""+xyz+r"""};
@@ -112,27 +115,29 @@ F['overview_teaser']=doc(body)
 # chemist_vs_model
 import math, random
 random.seed(3)
-pts=[(0,0),(1.0,0.55),(1.95,0.05),(1.0,1.65),(-0.95,0.6),(-1.9,0.05),(-0.95,-0.55),(1.0,-0.6),(2.9,0.5),(0.1,2.4),(-2.8,0.55),(-0.9,-1.6),(2.0,-1.0)]
-S=1.0; cx,cy=10.6,1.35
-P2=[(cx+S*x,cy+S*y) for x,y in pts]
-dots="\n".join(r"\fill[%s] (%.2f,%.2f) circle (%.2f);"%("carb" if k<8 else "greyc",x,y,0.24 if k<8 else 0.15) for k,(x,y) in enumerate(P2))
-dl=[]
-for k,lab,pos in [(1,"1.39","above left"),(6,"1.43","below right"),(3,"2.42","right")]:
-    x,y=P2[k]
-    dl.append(r"\draw[teal, line width=1.1pt, dashed] (%.2f,%.2f) -- (%.2f,%.2f) node[pos=0.55, %s, font=\footnotesize, text=teal, inner sep=2pt] {%s\,\AA};"%(P2[0][0],P2[0][1],x,y,pos,lab))
+S=1.25; cx,cy=10.9,1.4
+core=[(0,0),(1.13,0.65),(-1.13,0.65),(0,-1.3),(0,2.2),(2.3,1.45),(-2.3,1.45),(1.5,-1.55),(-1.5,-1.5)]
+grey=[(2.5,-0.5),(-2.55,-0.35),(1.7,2.6)]
+T=lambda p:(cx+S*p[0],cy+S*p[1])
+P2=[T(p) for p in core]
+dots="\n".join(r"\fill[carb] (%.2f,%.2f) circle (0.27);"%T(p) for p in core)+"\n"+"\n".join(r"\fill[greyc] (%.2f,%.2f) circle (0.17);"%T(p) for p in grey)
+dl=[]; dlab=[]
+for k,lab,lp in [(1,"1.53",(1.1,-0.05)),(2,"1.43",(-1.1,-0.05)),(3,"1.21",(0.78,-0.65)),(4,"2.42",(0.72,1.15))]:
+    dl.append(r"\draw[teal, line width=1.4pt, dashed] (%.2f,%.2f) -- (%.2f,%.2f);"%(*P2[0],*P2[k]))
+    dlab.append(r"\node[font=\small\bfseries, text=teal, fill=white, draw=teal!50, rounded corners=2pt, inner sep=1.5pt] at (%.2f,%.2f) {%s\,\AA};"%(*T(lp),lab))
 body=r"""\begin{tikzpicture}
-\node[font=\bfseries, text=ink] at (2.6,4.45) {a chemist sees parts};
+\node[font=\bfseries, text=ink] at (2.6,4.95) {a chemist sees parts};
 \node[draw=teal, fill=teal!12, line width=1.4pt, rounded corners=6pt, minimum width=2.2cm, minimum height=1.1cm, text=teal, font=\bfseries\small, align=center] (r) at (2.6,1.4) {aromatic\\ring};
 \node[draw=blue, fill=blue!12, line width=1.4pt, rounded corners=6pt, minimum width=1.9cm, minimum height=1.1cm, text=blue, font=\bfseries\small] (am) at (5.1,1.4) {amide};
 \node[draw=plum, fill=plum!12, line width=1.4pt, rounded corners=6pt, minimum width=1.9cm, minimum height=1.1cm, text=plum, font=\bfseries\small] (oh) at (0.1,1.4) {hydroxyl};
 \node[draw=greyc, fill=greyc!15, line width=1.4pt, rounded corners=6pt, minimum width=1.6cm, minimum height=1.1cm, text=inksoft, font=\bfseries\small] (me) at (5.1,3.0) {methyl};
 \bond{oh}{r}\bond{r}{am}\bond{am}{me}
 \node[font=\small, text=inksoft, align=center] at (2.6,-0.6) {each part brings known behaviour};
-\draw[linec, line width=1pt] (7.0,-1.0) -- (7.0,4.6);
-\node[font=\bfseries, text=ink] at (10.4,4.45) {a model sees atoms and distances};
-"""+"\n".join(dl)+"\n"+dots+r"""
-\node[circle, fill=amber, text=white, font=\Large\bfseries, minimum size=0.9cm] at (13.6,3.7) {?};
-\node[font=\small, text=inksoft, align=center] at (10.4,-0.6) {are the parts in there anywhere?};
+\draw[linec, line width=1pt] (7.0,-1.0) -- (7.0,5.1);
+\node[font=\bfseries, text=ink] at (10.9,4.95) {a model sees atoms and distances};
+"""+"\n".join(dl)+"\n"+dots+"\n"+"\n".join(dlab)+r"""
+\node[circle, fill=amber, text=white, font=\Large\bfseries, minimum size=0.9cm] at (14.3,4.2) {?};
+\node[font=\small, text=inksoft, align=center] at (10.9,-1.6) {are the parts in there anywhere?};
 \end{tikzpicture}"""
 F['chemist_vs_model']=doc(body)
 

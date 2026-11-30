@@ -26,11 +26,11 @@ open('fit_example.tex','w').write(tex)
 
 # extrapolation
 xs=np.linspace(-1.6,8.4,400)
-cols=['teal','blue','plum']; degs=[3,4,5]; plots=""
+cols=['ink','blue','plum']; degs=[3,4,5]; plots=""
 for d,c in zip(degs,cols):
     pp=np.polyfit(xd,yd,d); y=np.polyval(pp,xs); m=(y>-2.4)&(y<2.6)
     # keep contiguous segments only
-    plots+=r"\addplot[%s, line width=2.2pt, smooth, restrict y to domain=-2.4:2.6, unbounded coords=jump] coordinates {%s};"%(c,coords(xs,y))+"\n"
+    plots+=r"\addplot[%s, line width=3pt, smooth, restrict y to domain=-2.4:2.6, unbounded coords=jump] coordinates {%s};"%(c,coords(xs,y))+"\n"
 tex=pre+r"""
 \begin{document}
 \begin{tikzpicture}
@@ -42,7 +42,7 @@ tex=pre+r"""
 \addplot[only marks, mark=*, mark size=3.4pt, mark options={fill=ink, draw=white, line width=0.8pt}] coordinates {"""+coords(xd,yd)+r"""};
 \node[font=\small\bfseries, text=teal] at (axis cs:3.1,2.3) {inside the data: models agree};
 \node[font=\small\bfseries, text=amber, align=center] at (axis cs:7.2,-1.7) {outside:\\models disagree};
-\node[font=\small\bfseries, text=amber, align=center] at (axis cs:-0.6,-1.7) {outside};
+\node[font=\small\bfseries, text=amber, align=center] at (axis cs:-0.6,2.3) {outside};
 \end{axis}
 \end{tikzpicture}
 \end{document}"""
