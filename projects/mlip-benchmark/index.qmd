@@ -14,9 +14,7 @@ toc: true
 ::: pills
 [<i class="bi bi-file-earmark-text"></i>Paper (arXiv)](https://arxiv.org/abs/2605.08988){.pill}
 [<i class="bi bi-card-image"></i>Poster](gmd-poster-neurips2026.pdf){.pill}
-[<i class="bi bi-easel2"></i>Conference talk](/presentations/mlip-benchmark/conference/){.pill}
-[<i class="bi bi-easel2"></i>Talk for chemists](/presentations/mlip-benchmark/chemists/){.pill}
-[<i class="bi bi-easel2"></i>Talk for computer scientists](/presentations/mlip-benchmark/computer-scientists/){.pill}
+[<i class="bi bi-easel2"></i>Slides](/presentations/mlip-benchmark/presentation/){.pill}
 [<i class="bi bi-quote"></i>BibTeX](#bibtex){.pill}
 :::
 

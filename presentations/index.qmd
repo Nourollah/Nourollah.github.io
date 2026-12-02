@@ -15,47 +15,9 @@ toc: false
 [<i class="bi bi-file-earmark-text"></i>Paper](https://arxiv.org/abs/2605.08988){.pill}
 [<i class="bi bi-card-image"></i>Poster](../projects/mlip-benchmark/gmd-poster-neurips2026.pdf){.pill}
 [<i class="bi bi-journal-text"></i>Project page](../projects/mlip-benchmark/index.qmd){.pill}
+[<i class="bi bi-easel2"></i>Slides](mlip-benchmark/presentation/index.qmd){.pill}
+<button type="button" class="pill" data-qr="/assets/qr/talk-mlip-presentation.svg" data-qr-url="https://nourollah.me/presentations/mlip-benchmark/presentation/"><i class="bi bi-qr-code"></i>QR</button>
 :::
-
-<details class="versions">
-<summary>Slides: 3 versions for different audiences</summary>
-
-::: version
-[Conference talk](mlip-benchmark/conference/index.qmd){.version-title}
-
-::: pills
-[<i class="bi bi-easel2"></i>Slides](mlip-benchmark/conference/index.qmd){.pill}
-<button type="button" class="pill" data-qr="/assets/qr/talk-mlip-conference.svg" data-qr-url="https://nourollah.me/presentations/mlip-benchmark/conference/"><i class="bi bi-qr-code"></i>QR</button>
-:::
-:::
-
-::: version
-[For chemists: *Knowing the parts, missing the whole*](mlip-benchmark/chemists/index.qmd){.version-title}
-
-::: version-meta
-Seminar version. Leads with the chemistry (functional groups, molecular dynamics, DFT) and keeps machine learning jargon light.
-:::
-
-::: pills
-[<i class="bi bi-easel2"></i>Slides](mlip-benchmark/chemists/index.qmd){.pill}
-<button type="button" class="pill" data-qr="/assets/qr/talk-mlip-chemists.svg" data-qr-url="https://nourollah.me/presentations/mlip-benchmark/chemists/"><i class="bi bi-qr-code"></i>QR</button>
-:::
-:::
-
-::: version
-[For computer scientists: *Knowing the parts, missing the whole*](mlip-benchmark/computer-scientists/index.qmd){.version-title}
-
-::: version-meta
-Seminar version. Leads with compositional generalisation and out-of-distribution evaluation, and explains the chemistry from scratch.
-:::
-
-::: pills
-[<i class="bi bi-easel2"></i>Slides](mlip-benchmark/computer-scientists/index.qmd){.pill}
-<button type="button" class="pill" data-qr="/assets/qr/talk-mlip-cs.svg" data-qr-url="https://nourollah.me/presentations/mlip-benchmark/computer-scientists/"><i class="bi bi-qr-code"></i>QR</button>
-:::
-:::
-
-</details>
 :::
 
 ## Reviews

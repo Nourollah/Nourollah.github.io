@@ -7,7 +7,6 @@ author:
   - Stefano Leoni
   - Steven Schockaert
 format: talk-revealjs
-# Conference version: the official talk.
 ---
 
 ## Overview {data-section="Overview"}
@@ -48,7 +47,7 @@ We read a molecule as parts, and so does experiment: each group of ethyl acetate
 :::
 
 ::: {.bridge .fragment}
-In machine learning this is called compositionality. Do existing models have it?
+This is called compositionality. Do machine learning models know what is compositionality?
 :::
 
 ## Compositional generalisation {data-section="Introduction"}
@@ -571,42 +570,6 @@ Splits follow the paper's Table 1. Fusion adds complex polyols and polycarbonyls
 
 ::: {.bridge .fragment}
 But if a model fails, is it because it never saw enough, or because it cannot compose?
-:::
-
-## Two reasons a model could fail {data-section="GMD"}
-
-:::: {.columns style="min-height:250px; align-items:center"}
-
-::: {.column width="50%"}
-::: {style="background:#F3F6F7; border-radius:10px; padding:12px 18px; margin-bottom:18px"}
-[Missing coverage]{style="color:#0E6B6B; font-weight:700; font-size:1.05em"}\
-The model never saw long chains, or never saw a group in a given setting
-:::
-
-*Fix: add the missing coverage to training*
-:::
-
-::: {.column width="50%"}
-::: {style="background:#F3F6F7; border-radius:10px; padding:12px 18px; margin-bottom:18px"}
-[Missing composition]{style="color:#0E6B6B; font-weight:700; font-size:1.05em"}\
-The model saw every piece, but never learned how pieces combine
-:::
-
-*Fix: show it a worked example of combining pieces*
-:::
-
-::::
-
-::: {.key}
-The augmented variants close the first gap and leave the second, so we can tell the two apart.
-:::
-
-::: {.slide-ref}
-A. M. Nourollah, I. Khalid, S. Leoni, S. Schockaert, *NeurIPS* (2026), Evaluations & Datasets Track; arXiv:2605.08988.
-:::
-
-::: {.bridge .fragment}
-What do the augmented variants look like?
 :::
 
 ## The augmented variants {data-section="GMD"}
